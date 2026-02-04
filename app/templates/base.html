@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}云端博客{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen">
+    <header class="bg-slate-900/80 backdrop-blur sticky top-0 z-10">
+      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="{{ url_for('index') }}" class="text-xl font-semibold text-white">云端博客</a>
+        <div class="flex items-center gap-4 text-sm">
+          <a href="{{ url_for('index') }}" class="text-slate-200 hover:text-white">首页</a>
+          <a href="{{ url_for('admin_dashboard') }}" class="text-slate-200 hover:text-white">管理后台</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="space-y-2 mb-8">
+            {% for category, message in messages %}
+              {% set color = 'bg-emerald-500/20 text-emerald-100' if category == 'success' else 'bg-amber-500/20 text-amber-100' if category == 'warning' else 'bg-slate-700/60 text-slate-100' %}
+              <div class="px-4 py-3 rounded-lg {{ color }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-slate-800 py-8">
+      <div class="max-w-6xl mx-auto px-6 text-sm text-slate-400 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <span>© {{ 2024 }} 云端博客 · 打造你的个人品牌</span>
+        <span>部署即用 · 支持自定义域名</span>
+      </div>
+    </footer>
+  </body>
+</html>

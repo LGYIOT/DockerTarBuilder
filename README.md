@@ -1,20 +1,50 @@
-[![GitHub](https://img.shields.io/github/license/wukongdaily/DockerTarBuilder.svg?label=LICENSE&logo=github&logoColor=%20)](https://github.com/wukongdaily/DockerTarBuilder/blob/master/LICENSE)
-![GitHub Stars](https://img.shields.io/github/stars/wukongdaily/DockerTarBuilder.svg?style=flat&logo=appveyor&label=Stars&logo=github)
-![GitHub Forks](https://img.shields.io/github/forks/wukongdaily/DockerTarBuilder.svg?style=flat&logo=appveyor&label=Forks&logo=github)
+# 云端博客系统
 
-## 🤔 这是什么？
-它是一个工作流。可快速构建指定架构/平台的docker镜像
+一个轻量、现代化的博客系统，适合部署在云服务器上。包含公开博客页面、评论系统以及后台文章管理。
 
-## 使用说明
-https://wkdaily.cpolar.cn/archives/gc
-## 教学视频
-https://www.bilibili.com/video/BV1EZ421M7mL
-## 解压工具
-> Windows 上推荐使用7zip<br>
-> macOS 推荐使用MacZip<br>
-> Linux上推荐直接用tar 命令
+## 功能亮点
+- 文章发布/编辑/删除/草稿管理
+- 评论系统（访客可留言）
+- 现代化 UI（Tailwind CDN）
+- SQLite 数据库（零依赖部署）
+- 支持封面图、摘要、自定义链接
 
-## 相关项目
-https://github.com/wukongdaily/OrangePiShell
-## 在哪里可以搜索或查询docker镜像的详细信息
-### [查询镜像的详细信息 点击这里直达](https://docker.fxxk.dedyn.io/)
+## 快速开始
+
+```bash
+cd app
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+浏览器访问：`http://localhost:5000`
+
+### 管理员账号
+默认账号为 `admin`，默认密码为 `admin123`。
+可通过环境变量修改：
+
+```bash
+export ADMIN_USERNAME=yourname
+export ADMIN_PASSWORD=yourpassword
+export SECRET_KEY=yoursecret
+```
+
+## 目录结构
+```
+app/
+  app.py
+  requirements.txt
+  templates/
+  instance/
+```
+
+## 部署建议
+- 使用 `gunicorn` 运行 Flask 应用
+- 结合 Nginx 反向代理并绑定域名
+- 通过环境变量配置管理员账号与密钥
+
+```bash
+gunicorn -w 2 -b 0.0.0.0:5000 app:create_app()
+```
