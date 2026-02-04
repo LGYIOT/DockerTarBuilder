@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}云端博客 - 首页{% endblock %}
+{% block content %}
+<section class="bg-gradient-to-r from-indigo-500/20 via-slate-900/10 to-emerald-500/20 rounded-3xl p-10 mb-12 border border-slate-800">
+  <p class="uppercase tracking-[0.3em] text-xs text-slate-300">现代化博客解决方案</p>
+  <h1 class="text-4xl md:text-5xl font-semibold mt-4">让你的内容像杂志一样精致</h1>
+  <p class="text-slate-300 max-w-2xl mt-4">支持封面图、摘要、评论系统与快速发布，面向云服务器部署优化。</p>
+  <div class="mt-6 flex flex-wrap gap-4">
+    <span class="px-4 py-2 rounded-full bg-slate-800 text-slate-200 text-sm">极速部署</span>
+    <span class="px-4 py-2 rounded-full bg-slate-800 text-slate-200 text-sm">移动端自适应</span>
+    <span class="px-4 py-2 rounded-full bg-slate-800 text-slate-200 text-sm">后台管理</span>
+  </div>
+</section>
+
+<section class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for post in posts %}
+    <article class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+      {% if post.cover_url %}
+        <img src="{{ post.cover_url }}" alt="{{ post.title }}" class="h-44 w-full object-cover" />
+      {% else %}
+        <div class="h-44 bg-gradient-to-br from-slate-800 to-slate-900"></div>
+      {% endif %}
+      <div class="p-6 flex flex-col gap-4 flex-1">
+        <div>
+          <h2 class="text-xl font-semibold text-white">{{ post.title }}</h2>
+          <p class="text-xs text-slate-400 mt-2">{{ post.created_at }}</p>
+        </div>
+        <p class="text-slate-300">{{ post.excerpt or '精彩内容即将展开，点击阅读完整文章。' }}</p>
+        <a href="{{ url_for('post_detail', slug=post.slug) }}" class="mt-auto inline-flex items-center gap-2 text-emerald-300 hover:text-emerald-200">
+          阅读全文 <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  {% else %}
+    <div class="col-span-full text-center text-slate-400">暂无文章，请前往后台创建你的第一篇博客。</div>
+  {% endfor %}
+</section>
+{% endblock %}

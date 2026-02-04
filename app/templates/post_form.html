@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ '编辑文章' if post else '新建文章' }} - 云端博客{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8">
+  <h1 class="text-2xl font-semibold mb-6">{{ '编辑文章' if post else '新建文章' }}</h1>
+  <form method="post" class="space-y-4">
+    <input name="title" value="{{ post.title if post else '' }}" placeholder="文章标题" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100" />
+    <input name="slug" value="{{ post.slug if post else '' }}" placeholder="自定义链接 (可选)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100" />
+    <input name="cover_url" value="{{ post.cover_url if post else '' }}" placeholder="封面图 URL (可选)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100" />
+    <textarea name="excerpt" rows="3" placeholder="摘要 (可选)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100">{{ post.excerpt if post else '' }}</textarea>
+    <textarea name="content" rows="10" placeholder="正文内容" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-100">{{ post.content if post else '' }}</textarea>
+    <label class="inline-flex items-center gap-2 text-slate-300">
+      <input type="checkbox" name="published" class="rounded" {% if post and post.published %}checked{% endif %} />
+      立即发布
+    </label>
+    <div class="flex gap-3">
+      <button class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-semibold px-5 py-3 rounded-lg">保存</button>
+      <a href="{{ url_for('admin_dashboard') }}" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-5 py-3 rounded-lg">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
