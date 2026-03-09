@@ -1,0 +1,9 @@
+# YOLOv8 dataset configuration for sheep detection
+path: datasets/sheep
+train: images/train
+val: images/val
+
+# Single-class detection for sheep (or sheep head)
+nc: 1
+names:
+  - sheep
